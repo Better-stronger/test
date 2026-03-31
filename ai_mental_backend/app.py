@@ -1,69 +1,89 @@
-# 心屿AI情绪陪伴平台 - 后端入口文件
-from flask import Flask, jsonify, request
+from flask import Flask, request, jsonify
+from flask_cors import CORS
 
-# 初始化 Flask 应用
 app = Flask(__name__)
+CORS(app)  # 解决跨域
 
-# ===================== 测试接口（启动成功就能访问） =====================
+# 首页测试接口
 @app.route('/')
 def index():
-    return "✅ 后端启动成功！心屿AI情绪陪伴平台运行中～"
+    return {
+        "code": 200,
+        "msg": "心屿AI后端运行成功（无数据库版本）",
+        "status": "ok"
+    }
 
-# ===================== 导入你写好的所有数据模型 =====================
-# 这些就是你们要求的【数据模型类】
-from models.user import User
-from models.chat import ChatRecord
-from models.test import TestResult, PsychologicalTest
-from models.diary import EmotionDiary
-from models.resource import PsychologicalResource
-from models.admin import Admin
-from models.vip_order import VipOrder
-from models.risk_word import RiskWord
-from models.collection import Collection
 
-# ===================== 登录接口示例（基于模型） =====================
-@app.route('/api/login', methods=['POST'])
+
+# ----------------------
+# 路由已规划，暂不启用
+# ----------------------
+# from routes.auth import bp
+# app.register_blueprint(bp, url_prefix='/auth')
+
+# from routes.chat import bp
+# app.register_blueprint(bp, url_prefix='/chat')
+
+# from routes.diary import bp
+# app.register_blueprint(bp, url_prefix='/diary')
+
+# from routes.test import bp
+# app.register_blueprint(bp, url_prefix='/test')
+
+# from routes.resource import bp
+# app.register_blueprint(bp, url_prefix='/resource')
+
+# from routes.admin import bp
+# app.register_blueprint(bp, url_prefix='/admin')
+
+# from routes.vip import bp
+# app.register_blueprint(bp, url_prefix='/vip')
+
+# from routes.risk import bp
+# app.register_blueprint(bp, url_prefix='/risk')
+
+
+# ------------------------------
+# 下面可以写暂时不需要数据库的接口
+# ------------------------------
+
+
+
+
+
+
+# 登录接口（假数据）
+@app.route('/auth/login', methods=['POST'])
 def login():
     data = request.json
     username = data.get('username')
     password = data.get('password')
 
-    # 使用 User 数据模型创建对象
-    user = User(
-        user_id="10001",
-        username=username,
-        password_hash=password,
-        email="test@ai.com"
-    )
-
+    # 暂时不查库，直接返回成功
     return jsonify({
         "code": 200,
         "msg": "登录成功",
-        "data": user.to_dict()
+        "data": {
+            "token": "fake-token-123456",
+            "user_id": 1,
+            "is_vip": False
+        }
     })
 
-# ===================== 聊天接口示例（基于模型） =====================
-@app.route('/api/chat', methods=['POST'])
+# AI对话接口（假回复）
+@app.route('/chat/send', methods=['POST'])
 def chat():
     data = request.json
-    user_id = data.get('user_id')
-    content = data.get('content')
-
-    # 使用 ChatRecord 数据模型
-    record = ChatRecord(
-        chat_id="1",
-        user_id=user_id,
-        user_msg=content,
-        ai_reply="我是AI，我在听你说话～",
-        emotion_tag="平静"
-    )
+    message = data.get('message')
 
     return jsonify({
         "code": 200,
-        "msg": "对话成功",
-        "data": record.to_dict()
+        "data": {
+            "reply": "我是心屿AI，我在听你说～（测试回复）",
+            "emotion": "平静",
+            "is_risk": False
+        }
     })
 
-# ===================== 启动服务 =====================
 if __name__ == '__main__':
     app.run(debug=True, port=5000)
