@@ -28,7 +28,6 @@ htmlcov/
 *.pt
 *.model
 *.onnx
-models/
 llm/
 checkpoints/
 datasets/
