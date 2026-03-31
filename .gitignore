@@ -1,0 +1,38 @@
+# Python 虚拟环境
+venv/
+.venv/
+env/
+ENV/
+
+# Python 编译文件
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 环境变量 & 配置
+.env
+.venv
+.envrc
+.vscode/
+
+# Flask 缓存
+instance/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# 大模型 / 数据集 / 模型文件
+*.bin
+*.pth
+*.pt
+*.model
+*.onnx
+models/
+llm/
+checkpoints/
+datasets/
+
+# 日志
+logs/
+*.log
